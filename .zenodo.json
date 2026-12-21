@@ -1,0 +1,38 @@
+{
+  "title": "A balanced comparison between consecutive elements in expected-rank order",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publisher": "Zenodo",
+  "version": "1.0.0",
+  "publication_date": "2026-12-22",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    }
+  ],
+  "description": "<p>Order the elements of a finite poset by their expected ranks in a uniformly random linear extension, breaking ties arbitrarily. For every nonchain, two consecutive entries occur in each relative order with probability at least 1/3. Unless the poset is an ordinal sum of singletons and copies of a two-element chain disjoint from a singleton, both probabilities can be made strictly greater than 167/500. The exceptional nonchains have neighbor balance exactly 1/3. The same trichotomy holds when the ranks used for sorting have absolute errors strictly below 0.3315.</p><p>The proof bounds the displacement of the sorted expected ranks and reduces the possible initial segments to a finite family. An induction on interleavings treats exterior words of arbitrary length. For a distribution on the extensions of a nonchain, with the list still sorted by the uniform means, we also determine the minimum possible entropy loss under the constraint that every neighboring minority probability is at most s. For 499/1500 &le; s &le; 1/3 the sharp universal lower bound is the binary relative entropy of 2s with respect to 2/3, and we characterize all equality cases.</p>",
+  "language": "eng",
+  "keywords": [
+    "finite posets",
+    "linear extensions",
+    "expected rank",
+    "balanced pairs",
+    "1/3-2/3 conjecture",
+    "relative entropy"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/poset-expected-rank-neighbor-balance",
+      "relation": "isSupplementedBy",
+      "scheme": "url",
+      "resource_type": "software"
+    }
+  ]
+}
