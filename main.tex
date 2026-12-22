@@ -1105,7 +1105,16 @@ The companion program \code{verify.py} contains the numerical witnesses and two 
 
 The Python implementation uses arbitrary-size integers and rational numbers. It computes the count and cost for each interval of the ideal lattice. The optional C++ implementation instead propagates these totals in topological order along single marked transitions. It uses checked signed 128-bit operations for the evolving counts and scores. When a cross product of two unsigned fractions would overflow, it compares integer parts and then reciprocal remainders with the order reversed. The denominators decrease at each such step. Overflow in a checked score operation or exhaustion of a proof budget aborts verification.
 
-The authors report successful complete runs with both implementations. The two runs share the scalar tests, input data and mathematical reduction. Their agreement checks the implementations. The run totals in Section~\ref{sec:11.3} are observations from those executions. The reduction and its finite certificates have not been formalized in a proof assistant. No theorem from a preprint, external computation or optimization oracle is required to check the argument.
+The authors report complete runs of both implementations. They share the scalar tests, input data and mathematical reduction. Section~\ref{sec:11.3} gives the observed totals. The proof requires no result from a preprint or optimization oracle.
+
+\paragraph{Formal verification.}
+\begingroup
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+Lean 4 proves the reduction to connected components, exact spelling multiplicities for each exterior order, the single-branch exclusion that implies the wait bound, and certificate soundness for arbitrarily long continuations. An external coefficient check matches 97,840 of the 190,255 published terms to price formulas whose expectations Lean proves nonpositive under the stated hypotheses. The general Lean theorems on the one-third bound, stability at 167/500 and entropy still assume the applicable residual price inequalities and a checked archive, while verify.py checks the 27,857 leaves and 21,874,773 continuation nodes outside Lean.
+\par\endgroup
+
+Neither additional hypothesis enters the spelling or wait proof. All four checks passed. Lean built 65 modules, which both the standard and the paranoid checkers replayed. The axiom audit covered 1,460 declarations, including 43 specification locks proved by \code{rfl}. The independent checker \code{nanoda\_bin} verified 45,452 declarations including dependencies.
 
 \subsection{Diagnostics and examples}
 
@@ -1118,10 +1127,10 @@ Summing over transitions yields exact ranks, comparison counts and waits. Record
 The reported 10,930 tests, counting repetitions, comprise 5,230 naturally labeled orders on two through six points, 4,000 random transitive closures, 20 structured examples and 1,680 search proposals. Ties are broken deterministically. Section~\ref{sec:3} handles arbitrary ties. The inversion test for $i<j$ gives no independent evidence for the deduction from small neighbor balance. For neighbors it compares a count with itself. For $x_i<_P x_j$ the inversion count is zero. If $x_i<_P x_{j-1}$, then $L_{x_j}<L_{x_i}$ implies $L_{x_j}<L_{x_{j-1}}$ directly.
 
 The program prints the search totals and the observed minimum. It separately checks that the order with masks
-\[
- (0,0,1,3,5,15,31,63,95,255)
-\]
-has $N=37/106$. Among its 106 extensions, the successive minority counts are
+$(0,0,1,3,5,15,31,63,95,255)$
+has $N=37/106$.
+
+Among its 106 extensions, the successive minority counts are
 \[
  (37,32,28,36,25,36,28,32,37).
 \]
@@ -1129,7 +1138,7 @@ A smaller upper bound on the infimum outside the exceptional family follows from
 
 Finally, \code{entropy\_test} checks the zero endpoint and 1,000 positive rational displacements in Section~\ref{sec:12}. For $z>0$ it sets $v=(z-1)/(z+1)$ and approximates $\log z$ by $\textstyle{2\sum_{j=0}^6 v^{2j+1}/(2j+1)}$, with absolute remainder at most $2|v|^{15}/(15(1-v^2))$. The continuous inequality follows from the derivative argument in that section.
 
-\paragraph{Author contributions and use of AI.} Peiwei Wu and Qian Peng conceived the project, designed the research strategy, and supervised the verification and manuscript preparation. Large language models (Antigravity) were used as research assistants for proof exploration, computational verification scripts, and LaTeX drafting; all mathematical arguments and final claims were reviewed and verified by the authors.
+\paragraph{Author contributions and use of AI.} Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, Lean 4 formalization, and manuscript drafting.
 
 \begin{thebibliography}{99}
 \small

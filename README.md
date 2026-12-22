@@ -1,9 +1,9 @@
 # A balanced comparison between consecutive elements in expected-rank order
 
-**Peiwei Wu and Qian Peng** · December 22, 2026 · Preprint 1.0.0  
+**Peiwei Wu and Qian Peng** · December 22, 2026 · Preprint 1.1.0  
 Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
-[Paper](main.pdf) · [LaTeX source](main.tex) · [Verifier and certificates](verify.py) · [Repository](https://github.com/zxcipo753/poset-expected-rank-neighbor-balance)
+[Paper](main.pdf) · [LaTeX source](main.tex) · [Verifier and certificates](verify.py) · [Lean 4 archive](Poset167500Lean_4K.tar.gz) · [Repository](https://github.com/zxcipo753/poset-expected-rank-neighbor-balance)
 
 ## The result
 
@@ -29,7 +29,49 @@ where $d$ is binary relative entropy with natural logarithms. For $s<1/3$, equal
 
 Sections 2–7 bound the displacement of the sorted ranks under the hypothesis $N\le 167/500$. Sections 8–10 use this bound to restrict the initial labels and to assign inequalities to their possible orders. The number of remaining elements is unbounded. Section 11 proves an induction on interleavings that reduces all lengths to finite checks. Section 12 treats approximate ranks and entropy. Section 13 describes what the computation checks.
 
-The verifier checks rational inequalities, polynomial coefficients, the cut recurrence, coverage of three prefix trees and the finite conditions for the interleaving induction. The reduction, the induction and the entropy inequality on the full interval are proved in the paper. The stress tests use one deterministic order at ties. The entropy tests sample rational parameters. The argument for arbitrary ties and the continuous inequality are analytic. The proof has no proof-assistant formalization.
+The verifier checks rational inequalities, polynomial coefficients, the cut recurrence, coverage of three prefix trees and the finite conditions for the interleaving induction. The reduction, the induction and the entropy inequality on the full interval are proved in the paper. The stress tests use one deterministic order at ties. The entropy tests sample rational parameters. The argument for arbitrary ties and the continuous inequality are analytic.
+
+## What Lean 4 proves
+
+Lean 4 proves the reduction to connected components, exact spelling multiplicities for each exterior order, the single-branch exclusion that implies the wait bound, and certificate soundness for arbitrarily long continuations. An external coefficient check matches 97,840 of the 190,255 published terms to price formulas whose expectations Lean proves nonpositive under the stated hypotheses. The general Lean theorems on the one-third bound, stability at 167/500 and entropy still assume the applicable residual price inequalities and a checked archive, while verify.py checks the 27,857 leaves and 21,874,773 continuation nodes outside Lean.
+
+The proofs of spelling multiplicities and the single-branch wait bound use neither residual price inequalities nor a checked archive. In `TheoremBundles.lean`, the remaining hypotheses concern the same input `U` in each theorem.
+
+| Conclusion | Archive hypothesis | Price hypothesis |
+| --- | --- | --- |
+| One-third bound (`one_third`) | `U.archive.Checked` | `FirstTrees U` for the opening and repeated trees |
+| Theorem 1, its strict bound and approximate ranks (`neighbor_balance`, `strict_outside`, `approximate_ranks`) | `U.archive.Checked` | `Interpretation U`, which adds the single tree under its branch conditions |
+| Theorem 2 for neighbors and for all pairs (`entropy_cost`, `entropy_all_pairs`) | `U.archive.Checked` | `Interpretation U` |
+
+The Lean project does not construct a checked input from the published data. The coefficient comparison in `external/direct_prices.py` leaves 92,415 terms unclassified. Section 10 supplies the analytic argument for the price inequalities. The finite checks in `verify.py` do not establish those signs.
+
+### Checking the Lean archive
+
+The project passed all four checks (4/4).
+
+| Check | Result |
+| --- | --- |
+| Lean build with warnings treated as errors | 65 project modules built successfully |
+| Standard replay with `leanchecker` | All 65 modules replayed |
+| Paranoid replay with `leanchecker-paranoid` | All 65 modules replayed |
+| Independent check with `nanoda_bin` | 45,452 declarations including dependencies, zero errors |
+
+The axiom audit covered 1,460 declarations, including 43 specification locks in `SpecGate.lean`. Each lock uses Lean’s `rfl` to check a definition by reflexivity. The only axioms used were `propext`, `Classical.choice` and `Quot.sound`.
+
+To check the supplied sources and logs, run the following from the release directory.
+
+```sh
+tar -xzf Poset167500Lean_4K.tar.gz
+(
+  cd Poset167500Lean_4K &&
+  shasum -a 256 -c SHA256SUMS.txt &&
+  python3 -I -B check.py
+)
+```
+
+The archive has SHA-256 `8631e80ab01c471df0b5d087721972a9fbc0df16fa091b4dc7451150f5ff785d`. Its manifest lists 93 files. The separate `Audit.lean` driver prints axiom dependencies for the 1,460 declarations. The 65 modules counted above exclude that driver.
+
+For a fresh build and replay, follow `REPORT.md` inside the archive. It specifies Lean 4.35.0 and the pinned Mathlib revision. The report records the manuscript hash at the time of the audit, before the verification section was revised. The archived `external/verify.py` is byte-for-byte identical to [verify.py](verify.py).
 
 ## Reproducing the computation
 
